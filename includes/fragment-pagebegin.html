@@ -42,7 +42,7 @@
      - Made all necessary hyperlinks refer to site.data.fhir.path
      - Marked visible hyperlinks as data-no-external if they were rooted in site.data.fhir.pth
 .  If/when the CI build diverges from R5, an elsif clause will need to be added that reflects the changes -->
-<head>
+<head>{% comment %}The content security policy, first in the page (on the ci-build: site.data.fhir.csp; AUTHOR-RULES.md rule 18){% endcomment %}{% if site.data.fhir.csp %}<meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp | escape}}"/>{% endif %}
   <title>{{resourceName}} - {{site.data.fhir.ig.titlelang[include.lang] | escape_once}} v{{site.data.fhir.ig.version | escape_once}}</title>
 
   
@@ -197,7 +197,7 @@
 
 <div class="col-12">
 {% else %}
-  <head>
+  <head>{% comment %}The content security policy, first in the page (on the ci-build: site.data.fhir.csp; AUTHOR-RULES.md rule 18){% endcomment %}{% if site.data.fhir.csp %}<meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp | escape}}"/>{% endif %}
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
     <title>{{site.data.pages[localPage].titlelang[include.lang] | escape_once}} - {{site.data.fhir.ig.title | escape_once}} v{{site.data.fhir.ig.version | escape_once}}</title>
 
@@ -218,6 +218,7 @@
     {% include fragment-css.html lang=include.lang %}
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="{{site.data.info.assets}}assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -233,7 +234,7 @@
     <link rel="fhir-logo" href="{{site.data.info.assets}}assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="{{site.data.info.assets}}assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 {% assign label = {{site.data.pages[localPage].label}} | split: '.0' %}
 	  <script type="text/javascript" src="{{site.data.info.assets}}assets/js/prism.js"></script>
 	  <script type="text/javascript" src="{{site.data.info.assets}}assets/js/prism-fhirpath.js"></script>
